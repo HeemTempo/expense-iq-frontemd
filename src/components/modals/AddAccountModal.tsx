@@ -1,0 +1,132 @@
+import { useState } from 'react'
+import { X } from 'lucide-react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { accountsApi } from '@/api'
+
+interface AddAccountModalProps {
+  isOpen: boolean
+  onClose: () => void
+}
+
+export default function AddAccountModal({ isOpen, onClose }: AddAccountModalProps) {
+  const queryClient = useQueryClient()
+
+  const [formData, setFormData] = useState({
+    name: '',
+    type: 'BANK',
+    balance: '0',
+  })
+
+  const createMutation = useMutation({
+    mutationFn: accountsApi.create,
+    onSuccess: () => {
+      toast.success('Account added successfully!')
+      queryClient.invalidateQueries({ queryKey: ['accounts'] })
+      onClose()
+      resetForm()
+    },
+    onError: (error: any) => {
+      toast.error(error?.response?.data?.message || 'Failed to add account')
+    },
+  })
+
+  const resetForm = () => {
+    setFormData({
+      name: '',
+      type: 'BANK',
+      balance: '0',
+    })
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    if (!formData.name) {
+      toast.error('Please enter an account name')
+      return
+    }
+
+    createMutation.mutate({
+      name: formData.name,
+      type: formData.type as any,
+      balance: parseFloat(formData.balance) || 0,
+    })
+  }
+
+  if (!isOpen) return null
+
+  return (
+    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full border-2 border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between p-6 border-b-2 border-gray-200 dark:border-gray-700 bg-gradient-to-r from-primary/10 to-purple-500/10">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Add Account</h2>
+          <button
+            onClick={onClose}
+            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 bg-white dark:bg-gray-800">
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">Account Name *</label>
+            <input
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              placeholder="Main Checking"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">Account Type *</label>
+            <select
+              value={formData.type}
+              onChange={(e) => setFormData({ ...formData, type: e.target.value })}
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            >
+              <option value="BANK">Bank Account</option>
+              <option value="SAVINGS">Savings</option>
+              <option value="CREDIT_CARD">Credit Card</option>
+              <option value="CASH">Cash</option>
+              <option value="INVESTMENT">Investment</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">Initial Balance</label>
+            <input
+              type="number"
+              step="0.01"
+              value={formData.balance}
+              onChange={(e) => setFormData({ ...formData, balance: e.target.value })}
+              className="w-full px-4 py-3 rounded-lg border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+              placeholder="0.00"
+            />
+          </div>
+
+          <div className="flex gap-3 pt-4 border-t-2 border-gray-200 dark:border-gray-700 mt-6 pt-6">
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex-1 px-4 py-3 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 rounded-lg font-semibold transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={createMutation.isPending}
+              className="flex-1 px-4 py-3 bg-gradient-to-r from-primary to-purple-600 text-white hover:from-primary/90 hover:to-purple-600/90 rounded-lg font-semibold transition-colors disabled:opacity-50 shadow-lg"
+            >
+              {createMutation.isPending ? 'Adding...' : 'Add Account'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
