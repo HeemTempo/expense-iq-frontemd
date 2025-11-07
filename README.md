@@ -12,8 +12,7 @@ Modern, beautiful personal finance manager built with React, TypeScript, and Tai
 - 📊 **Visual** - Beautiful charts with Recharts
 - 🎭 **Animated** - Smooth animations with Framer Motion
 - 📱 **Responsive** - Works on all devices
-- 🌙 **Dark Mode** - Eye-friendly dark theme
-- 🔍 **Type-Safe** - Full TypeScript support
+
 
 ---
 
@@ -129,37 +128,6 @@ Connects to ExpenseIQ backend:
 
 ---
 
-## 📖 Documentation
-
-- **[SETUP-GUIDE.md](SETUP-GUIDE.md)** - Complete setup instructions
-- **COMPONENT-GUIDE.md** - Component usage (coming soon)
-- **API-INTEGRATION.md** - API integration guide (coming soon)
-- **STATE-MANAGEMENT.md** - State management (coming soon)
-- **ROUTING-GUIDE.md** - Routing setup (coming soon)
-- **STYLING-GUIDE.md** - TailwindCSS v4 guide (coming soon)
-
----
-
-## 🎨 Design System
-
-### **Colors:**
-- Primary: Blue (#3B82F6)
-- Success: Green (#10B981)
-- Warning: Yellow (#F59E0B)
-- Danger: Red (#EF4444)
-- Muted: Gray (#6B7280)
-
-### **Typography:**
-- Font: System fonts
-- Headings: Bold
-- Body: Regular
-
-### **Spacing:**
-- Base: 4px
-- Scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64
-
----
-
 ## 🔐 Authentication Flow
 
 ```
@@ -218,43 +186,12 @@ Connects to ExpenseIQ backend:
 
 ---
 
-## 🚀 Deployment
-
-### **Build for Production:**
-
-```bash
-pnpm build
-```
-
-Output in `dist/` folder.
-
-### **Deploy to:**
-- **Vercel** (Recommended)
-- **Netlify**
-- **GitHub Pages**
-- **AWS S3 + CloudFront**
-
----
-
 ## 🤝 Contributing
 
 This is a personal project, but contributions are welcome!
 
 ---
 
-## 📝 License
 
-MIT License
 
----
 
-## 🎉 Next Steps
-
-1. **Read** [SETUP-GUIDE.md](SETUP-GUIDE.md)
-2. **Install** dependencies with `pnpm install`
-3. **Run** dev server with `pnpm dev`
-4. **Start** building features!
-
----
-
-**Built with ❤️ using React + TypeScript + TailwindCSS v4**
